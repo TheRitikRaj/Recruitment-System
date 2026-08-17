@@ -4,7 +4,20 @@ const Job = require('../models/Job');
 // @desc Apply to a job (applicant)
 // @route POST /api/applications
 const applyToJob = async (req, res) => {
-  const { jobId, coverLetter } = req.body;
+  const {
+    jobId,
+    fullName,
+    email,
+    phone,
+    address,
+    qualification,
+    university,
+    graduationYear,
+    experience,
+    skills,
+    coverLetter,
+  } = req.body;
+
   if (!jobId) return res.status(400).json({ message: 'jobId is required' });
 
   const job = await Job.findById(jobId);
@@ -20,10 +33,23 @@ const applyToJob = async (req, res) => {
 
   const resumeUrl = req.file ? `/uploads/resumes/${req.file.filename}` : '';
 
+  const skillsArray = typeof skills === 'string'
+    ? skills.split(',').map((s) => s.trim()).filter(Boolean)
+    : (Array.isArray(skills) ? skills : []);
+
   const application = await Application.create({
     job: jobId,
     applicant: req.user._id,
-    coverLetter,
+    fullName: fullName || req.user.name,
+    email: email || req.user.email,
+    phone: phone || req.user.phone || '',
+    address: address || '',
+    qualification: qualification || '',
+    university: university || '',
+    graduationYear: graduationYear || '',
+    experience: experience || '',
+    skills: skillsArray,
+    coverLetter: coverLetter || '',
     resumeUrl,
   });
 

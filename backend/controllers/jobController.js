@@ -14,7 +14,10 @@ const getJobs = async (req, res) => {
     filter.status = status;
   }
 
-  if (department) filter.department = department;
+  if (department) {
+    const key = department.split('&')[0].trim();
+    filter.department = { $regex: key, $options: 'i' };
+  }
   if (type) filter.type = type;
   if (search) {
     filter.$or = [

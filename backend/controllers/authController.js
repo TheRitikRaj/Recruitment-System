@@ -4,7 +4,7 @@ const generateToken = require('../utils/generateToken');
 // @desc Register new user (applicant by default)
 // @route POST /api/auth/register
 const register = async (req, res) => {
-  const { name, email, password, phone } = req.body;
+  const { name, email, password, phone, location, headline, skills } = req.body;
   if (!name || !email || !password) {
     return res.status(400).json({ message: 'Name, email and password are required' });
   }
@@ -12,7 +12,20 @@ const register = async (req, res) => {
   if (existing) {
     return res.status(400).json({ message: 'An account with this email already exists' });
   }
-  const user = await User.create({ name, email, password, phone, role: 'applicant' });
+  const skillsArray = typeof skills === 'string'
+    ? skills.split(',').map((s) => s.trim()).filter(Boolean)
+    : (Array.isArray(skills) ? skills : []);
+
+  const user = await User.create({
+    name,
+    email,
+    password,
+    phone: phone || '',
+    location: location || '',
+    headline: headline || '',
+    skills: skillsArray,
+    role: 'applicant',
+  });
   res.status(201).json({
     user: user.toSafeObject(),
     token: generateToken(user._id, user.role),
@@ -45,10 +58,13 @@ const getMe = async (req, res) => {
 // @desc Update profile
 // @route PUT /api/auth/me
 const updateMe = async (req, res) => {
-  const fields = ['name', 'phone', 'headline', 'location', 'skills', 'resumeUrl'];
+  const fields = ['name', 'email', 'phone', 'headline', 'location', 'skills', 'resumeUrl'];
   fields.forEach((f) => {
     if (req.body[f] !== undefined) req.user[f] = req.body[f];
   });
+  if (req.body.password && req.body.password.trim().length >= 6) {
+    req.user.password = req.body.password;
+  }
   await req.user.save();
   res.json({ user: req.user.toSafeObject() });
 };

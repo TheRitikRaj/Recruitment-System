@@ -76,10 +76,26 @@ const Applications = () => {
                   <span className="font-display text-lg font-medium text-ink">{app.applicant?.name}</span>
                   <StatusStamp status={app.status} />
                 </div>
-                <p className="mt-1 text-sm text-slate">{app.applicant?.email} {app.applicant?.phone && `· ${app.applicant.phone}`}</p>
+                <p className="mt-1 text-sm text-slate">
+                  {app.email || app.applicant?.email} {(app.phone || app.applicant?.phone) && `· ${app.phone || app.applicant?.phone}`}
+                </p>
                 <p className="mt-1 text-sm text-ink/70">
                   Applied for <span className="font-medium text-ink">{app.job?.title}</span> · {app.job?.department}
                 </p>
+                {(app.qualification || app.university || app.experience) && (
+                  <p className="mt-1 text-xs text-slate/80">
+                    <span className="font-semibold text-ink">{app.qualification}</span> {app.university && `at ${app.university}`} {app.graduationYear && `(${app.graduationYear})`} {app.experience && `· ${app.experience}`}
+                  </p>
+                )}
+                {app.skills?.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {app.skills.map((s, idx) => (
+                      <span key={idx} className="rounded-md bg-moss-soft px-2 py-0.5 text-[10px] font-semibold text-moss">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <p className="mt-1 font-mono text-xs text-slate">Submitted {new Date(app.createdAt).toLocaleDateString()}</p>
                 {app.resumeUrl && (
                   <a href={fileUrl(app.resumeUrl)} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-medium text-moss hover:underline">

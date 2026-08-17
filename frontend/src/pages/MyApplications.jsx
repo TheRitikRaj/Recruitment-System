@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import StatusStamp from '../components/StatusStamp';
 
 const MyApplications = () => {
+  const { user } = useAuth();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [withdrawing, setWithdrawing] = useState(null);
@@ -33,10 +35,27 @@ const MyApplications = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
-      <p className="font-mono text-xs uppercase tracking-widest text-moss">Your Ledger</p>
-      <h1 className="mt-2 font-display text-3xl font-medium text-ink">My applications</h1>
+      {/* Personalized Applicant Dashboard Header */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-6">
+        <div>
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-moss font-semibold">
+              APPLICANT DASHBOARD
+            </span>
+          </div>
+          <h1 className="mt-1.5 font-display text-3xl font-bold text-ink">
+            {user?.name ? `${user.name}'s Dashboard` : 'My Applications'}
+          </h1>
+          <p className="mt-1 text-sm text-slate">
+            Track the status of all your submitted job applications and view admin notes.
+          </p>
+        </div>
+        <Link to="/jobs" className="btn-secondary !py-2 !px-4 text-xs font-semibold">
+          + Explore More Roles
+        </Link>
+      </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         {loading && <Loader label="Fetching your applications" />}
         {!loading && applications.length === 0 && (
           <div className="ledger-rule py-12 text-center">
