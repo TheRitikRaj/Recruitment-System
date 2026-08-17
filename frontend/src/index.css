@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #EFF1EA;
+  }
+  body {
+    @apply text-ink font-body antialiased;
+    background-color: #EFF1EA;
+    background-image: radial-gradient(circle, rgba(24, 36, 55, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+  }
+  ::selection {
+    background: #E4EBE1;
+  }
+  *:focus-visible {
+    outline: 2px solid #3F6C4C;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ledger-rule {
+    border-bottom: 1px solid #D8D9CE;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink-soft disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/20 bg-transparent px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-brick/40 bg-brick-soft px-4 py-2 text-sm font-semibold text-brick transition-colors hover:bg-brick hover:text-white;
+  }
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate;
+  }
+  .field-input {
+    @apply w-full rounded-sm border border-line bg-paper-raised px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/60 focus:border-ink focus:outline-none;
+  }
+  .stamp {
+    @apply inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest;
+  }
+}
